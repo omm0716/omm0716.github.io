@@ -112,7 +112,7 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 **같은 날짜(2026-06-04) 포스트 시간 배분:**
 - 5강: `09:00:00`, 6강: `10:00:00`, 7강: `11:00:00`
 
-### 3. Machine Learning 학습 (총 12건) — 2026-06-24 최적 앙상블 모델 추가
+### 3. Machine Learning 학습 (총 14건) — 2026-09-03 반도체 데이터 분석 시리즈 추가
 
 - `2026-06-11-machine-learning-01-linear-regression.md`: [1강] 선형 회귀 분석 기초 (`09:00:00`)
 - `2026-06-11-machine-learning-02-multiple-regression.md`: [2강] 다중 회귀 분석 (`10:00:00`)
@@ -126,6 +126,8 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 - `2026-06-11-machine-learning-10-langchain.md`: [10강] LangChain 문서 기반 챗봇 실습 (`18:00:00`)
 - `2026-06-18-machine-learning-11-creditcard-fraud.md`: [11강] 실전 프로젝트: 신용카드 이상 거래 탐지 (Kaggle 데이터, 4모델 비교, GridSearch, 변수 중요도) (`09:00:00`)
 - `2026-06-24-machine-learning-12-ensemble-optimization.md`: [12강] 최적 앙상블 모델 만들기: 상관계수 분석부터 Soft Voting까지 완전 가이드 (상관계수+FI 기반 피처 선택, 파생 피처 생성, RF→Voting 앙상블 파이프라인, GridSearchCV, **Macro F1 0.98**) (`09:00:00`)
+- `2026-07-01-machine-learning-13-secom-eda.md`: [13강] 실전 반도체 데이터 분석 (1) SECOM 데이터셋 EDA와 통계적 신호 선별 (1,567개 샘플, 590개 센서, 50% 결측치 & 단일값 센서 정제, Median Imputation, Cohen's d 효과크기 Top 10 센서 선별, 월별 불량률 추이 분석) (`09:00:00`)
+- `2026-07-08-machine-learning-14-secom-ml-imbalance.md`: [14강] 실전 반도체 데이터 분석 (2) SECOM 머신러닝 분류 모델과 클래스 불균형 대응 (`preprocess()` 전처리 파이프라인, StandardScaler, 베이스라인 무조건 양품 우기기 정확도 착시 93.42%, Confusion Matrix & Recall 강조 이유, `class_weight='balanced'` 적용 6개 모델 비교, DecisionTree-balanced 재현율 48% 달성, Random Forest Feature Importance vs Cohen's d 비교) (`09:00:00`)
 
 **Machine Learning 11강 실습 소스 출처:** `C:\Users\user\Desktop\github\creditcard` (Kaggle 신용카드 사기 탐지 데이터셋)
 - 사용 데이터: `creditcard.csv` (284,807건, PCA 익명화 28개 특성, Class 레이블)
@@ -137,6 +139,10 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 - 노트북 파일: `상관계수.ipynb`, `Train.ipynb`, `Test.ipynb`, `Final.ipynb`
 - 저장 모델: `best_rf_model.pkl`, `best_ensemble_model.pkl`, `main_scaler.pkl`
 - 분석 흐름: 상관계수+Feature Importance → 핵심 5피처 선별 → 파생 피처 5개 생성 → RF GridSearch → Soft Voting 앙상블
+
+**Machine Learning 13강·14강 실습 소스 출처:** `C:\Users\user\Desktop\반도체장비데이터분석` (SECOM 반도체 장비 데이터셋)
+- 사용 데이터: `secom_equipment.csv` (1,567행 594열), `signal_metadata.csv` (590개 센서 메타)
+- 노트북 파일: `W01_답안.ipynb`, `W01_학생용.ipynb`, `W02_학생용.ipynb`
 
 ### 4. Tools 학습 (총 1건) — 2026-06-05 신규 추가
 
@@ -220,6 +226,7 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 | 2026-06-18 | **블로그 로고 이미지 변경** (`logo.jpg` → `logo.png`, 루트의 `logo.png`를 `assets/img/`로 복사 후 `_config.yml` avatar 경로 업데이트) |
 | 2026-06-18 | **Machine Learning [11강] 신규 추가** (`2026-06-18-machine-learning-11-creditcard-fraud.md`): Kaggle 신용카드 사기 탐지 데이터셋(`creditcard.csv`)을 이용한 실전 분류 프로젝트. 로지스틱 회귀·의사결정나무·랜덤 포레스트·SVM 4모델 비교, GridSearch 하이퍼파라미터 튜닝, 변수 중요도 분석 및 특성 선택(Feature Selection) 실습 포함. 소스: `C:\Users\user\Desktop\github\creditcard` |
 | 2026-06-24 | **Machine Learning [12강] 신규 추가** (`2026-06-24-machine-learning-12-ensemble-optimization.md`): `C:\Users\omm15\Desktop\Test` 폴더의 실제 프로젝트 파일(상관계수.ipynb, Train.ipynb, Test.ipynb, Final.ipynb)을 완전 분석하여 최적 앙상블 모델 구축 전 과정 정리. 상관계수+Feature Importance 기반 핵심 5피처 선별(feat_8 압도적 1위, feat_4의 비선형 특성 발견), 파생 피처 5개 생성(곱·나눗셈·차이 조합), RandomForest GridSearchCV(best: criterion=entropy, max_depth=10), Soft Voting 앙상블(LR+DT+RF) GridSearchCV, Stratified Split, fit_transform vs transform 주의사항, joblib 저장/로드, f1_macro 채택 근거 등 세세하게 정리. 최종 Accuracy 98~99% 달성. |
+| 2026-09-03 | **Machine Learning [13강, 14강] 신규 추가** (`2026-07-01-machine-learning-13-secom-eda.md`, `2026-07-08-machine-learning-14-secom-ml-imbalance.md`): `C:\Users\user\Desktop\반도체장비데이터분석` 폴더의 1주차(W01) 및 2주차(W02) 실습 자료(SECOM 데이터셋) 분석 정리. 13강: 1,567개 샘플, 590개 센서 정제, 결측 50% 초과 28개 & 상수 116개 제거(446개 유지), Cohen's d 효과크기 1위 SIG_060(0.6265) 선별, 월별 불량률 추이. 14강: 전처리 파이프라인 자동화, 정확도의 착시(93.42%), Confusion Matrix & Recall 강조, `class_weight='balanced'` 적용 DecisionTree-balanced 재현율 48.39% 달성, Feature Importance vs 통계 Top 10 비교 및 실무 토의. |
 
 ## 요약
 
@@ -231,9 +238,11 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 
 **2026-06-09 업데이트**: **C Language 카테고리 신규 추가** (`c-language.md`). Visual Studio 프로젝트 파일(`2026하이테크`)을 분석하여 C언어 1강~7강 포스트 작성 완료. 네비게이션 메뉴에 `C Language` 링크 등록.
 
-**2026-06-10 업데이트**: **C# 카테고리 신규 추가** (`csharp.md` → permalink `/c-sharp/`). Visual Studio 프로젝트 파일(`2604340032 오민`)을 분석하여 C# 1강~7강 포스트 작성 완료. 네비게이션 메뉴에 `C#` 링크 등록. 7강 시리즈: 변수·자료형 → 조건문 → 반복문 → while심화(카페 주문) → List\<T\>·Random → 클래스·메서드·static → 다중 클래스 설계(LM재고관리) + Windows Forms 입문. **C# 카테고리 404 버그 수정** (`permalink /csharp/` → `/c-sharp/`). **🍉 수박 게임 물리 엔진 개선** (댐핑↓, 질량비 임펄스, 슬립 안착, 서브스텝 6). **🍎 사과 게임 프레임 버그 수정** (첫 프레임 dt 스파이크, O(1) Map 탐색, 파티클 중복 방지). **AGENTS.md 자동 업데이트 규칙 추가**.
+**2026-06-10 업데이트**: **C# 카테고리 신규 추가** (`csharp.md` → permalink `/c-sharp/`). Visual Studio 프로젝트 파일(`2604340032 오敏`)을 분석하여 C# 1강~7강 포스트 작성 완료. 네비게이션 메뉴에 `C#` 링크 등록. 7강 시리즈: 변수·자료형 → 조건문 → 반복문 → while심화(카페 주문) → List\<T\>·Random → 클래스·메서드·static → 다중 클래스 설계(LM재고관리) + Windows Forms 입문. **C# 카테고리 404 버그 수정** (`permalink /csharp/` → `/c-sharp/`). **🍉 수박 게임 물리 엔진 개선** (댐핑↓, 질량비 임펄스, 슬립 안착, 서브스텝 6). **🍎 사과 게임 프레임 버그 수정** (첫 프레임 dt 스파이크, O(1) Map 탐색, 파티클 중복 방지). **AGENTS.md 자동 업데이트 규칙 추가**.
 
 **2026-06-11 업데이트**: **Machine Learning 섹션 대규모 리뉴얼**. 기존 4건 삭제 후, 1강~10강 시리즈를 초보자 맞춤형 튜토리얼 포맷으로 전면 재작성. **네비게이션 메뉴 정리** (자주 쓰지 않는 C#, C Language, Tools 상단 링크 제거). **메인 화면 대화형 학습 추천 위젯 추가**: 3개 질문을 통해 사용자의 성향을 진단하고 적합한 3개 포스트를 추천하는 위젯 구현 (`_includes/recommendation-widget.html`, `index.html`, `assets/css/custom.css`). **메인 화면 1일 1문제 파이썬 퀴즈 위젯 추가**: '초보자를 위한 파이썬 300제' 스타일의 15개 문항을 담은 JSON 데이터셋 구축, LocalStorage 기반의 연속 정답 일수(Streak) 및 7칸 스탬프 카드 상태 유지 기능, 7/14/30일 연속 달성 시 외부 DB(Firebase/Supabase REST API)에 닉네임과 함께 기록하는 명예의 전당 입력 모달 시스템 연동. **우측 상단 다국어 번역 기능 및 네이티브 번역 사전 고도화**: 한국어(기본), 영어, 일본어, 중국어(간체)의 4개 국어 지원 🌐 국기 선택 드롭다운 버튼 탑재, LocalStorage를 활용한 다국어 설정 유지 및 상단 구글 번역 광고 배너/툴팁 우회 제거 스타일 처리 적용. 추천 위젯, 퀴즈 위젯, 사이드바, 헤더 등 주요 UI에 `data-i18n` 속성을 결합하고 Javascript 번역 사전(UI_TRANSLATIONS)을 구축하여 언어 전환 즉시 번역 텍스트가 깜빡임 없이 즉각 로컬 반영되도록 개선함. 퀴즈 문항 역시 영문 필드를 우선 조회하도록 JS 렌더러 개선. 추천 위젯의 문항 및 선택지와 포스트 상세 페이지의 메타데이터(작성자, 작성일, 최근 업데이트, 예상 읽기 시간 등)도 다국어 사전에 편입하여 완벽한 다국어 로컬라이징을 완료함. 본문 번역 시 코드 블록 및 인라인 코드의 구문들이 자동 번역되어 훼손되는 현상을 방지하도록 `notranslate` 예외 속성을 동적으로 적용함. **구글 번역 반영 및 폴링 최적화**: 기본 HTML `lang` 속성을 한국어(`ko`)로 수정하여 구글 번역 엔진이 한글 원문을 올바르게 번역하도록 보장하고, 비동기 구글 스크립트 로드 시점의 지연을 해결하기 위해 `custom.js` 내에 최대 10초간의 폴링(200ms 간격) 감지 로직을 구축하여 언어 변경의 신뢰성을 극대화함. **구글 번역 요소 초기화 및 브라우저 캐시 방지**: `#google_translate_element`가 `display: none` 상태이면 구글 번역 내부 스크립트가 요소 생성 및 렌더링에 실패하는 문제를 해결하기 위해 화면 밖(offscreen) 배치 스타일로 변경했습니다. 또한, 브라우저가 예전 custom.js/custom.css 파일을 캐싱하여 최신 코드를 로드하지 못하는 현상을 방지하고자 `head.html` 및 `footer-scripts.html` 파일에 빌드 타임 스탬프 기반 캐시 버스터(`?v={{ site.time }}`) 파라미터를 결합했습니다. **구글 번역 툴바 및 레이아웃 밀림 최종 해결**: 번역 적용 시 상단에 생성되어 다른 UI 요소들을 가리던 구글 번역 툴바(`.skiptranslate` iframe)와 그에 따른 body/html `top: 40px` 스타일 밀림 현상을 해결하기 위해, CSS 오버라이드 및 JavaScript `MutationObserver`와 100ms 폴링 루프를 활용해 레이아웃을 강제로 복구하고 툴바를 즉각적으로 숨김 처리했습니다.
+
+**2026-09-03 업데이트**: **Machine Learning [13강, 14강] 신규 추가** (`C:\Users\user\Desktop\반도체장비데이터분석` 데이터 기반). 13강: SECOM 데이터셋 EDA, 결측 50% 초과 28개 & 상수 116개 정제, Median Imputation, Cohen's d 효과크기 기반 핵심 센서(1위 SIG_060 0.6265) 추출, 월별 불량률 추이 분석. 14강: `preprocess()` 전처리 파이프라인 자동화, 베이스라인 무조건 양품 예측 정확도 착시(93.42%), Confusion Matrix & Recall 중심 평가 필요성, `class_weight='balanced'` 적용 6개 분류 모델 비교(DecisionTree-balanced 재현율 48.39% 달성), Feature Importance vs Cohen's d 비교 및 현장 실무 도입 한계점 토의.
 
 ---
 # Project Overview: omm0716.github.io
@@ -301,7 +310,7 @@ Implemented in `_layouts/post.html` (2026-06-05). Navigates within the **same ca
 - `2026-06-04-database-semicon-expanded.md`: [Lesson 6] SemiconDB Expansion: Department, MaintenanceLog & Data Reading Training
 - `2026-06-04-database-processsensor.md`: [Lesson 7] Process Sensor Data Analysis: Anomaly Detection with ProcessSensorDB
 
-### 3. Machine Learning Learning (12 posts total) — Updated 2026-06-24
+### 3. Machine Learning Learning (14 posts total) — Updated 2026-09-03
 - `2026-06-11-machine-learning-01-linear-regression.md`: [Lesson 1] Linear Regression Basics (`09:00`)
 - `2026-06-11-machine-learning-02-multiple-regression.md`: [Lesson 2] Multiple Regression (`10:00`)
 - `2026-06-11-machine-learning-03-logistic-regression.md`: [Lesson 3] Logistic Regression (`11:00`)
@@ -314,6 +323,8 @@ Implemented in `_layouts/post.html` (2026-06-05). Navigates within the **same ca
 - `2026-06-11-machine-learning-10-langchain.md`: [Lesson 10] LangChain Chatbot Tutorial (`18:00`)
 - `2026-06-18-machine-learning-11-creditcard-fraud.md`: [Lesson 11] Real-World Project: Credit Card Fraud Detection (Kaggle dataset, 4-model comparison, GridSearch, Feature Importance) (`09:00`)
 - `2026-06-24-machine-learning-12-ensemble-optimization.md`: [Lesson 12] Building Optimal Ensemble Models: From Correlation Analysis to Soft Voting (Correlation + FI-based feature selection, 5 engineered features, RF → Voting ensemble pipeline, GridSearchCV, Accuracy 98%) (`09:00`)
+- `2026-07-01-machine-learning-13-secom-eda.md`: [Lesson 13] Real-World Semiconductor Data Analysis (1) SECOM Dataset EDA & Statistical Feature Selection (`09:00`)
+- `2026-07-08-machine-learning-14-secom-ml-imbalance.md`: [Lesson 14] Real-World Semiconductor Data Analysis (2) SECOM ML Classification & Class Imbalance Handling (`09:00`)
 
 ### 4. Tools Learning (1 post total) — Added 2026-06-05
 - `2026-06-05-tools-test.md`: [Lesson 1] Git & GitHub Basics: Version Control Fundamentals (`09:00`)
@@ -390,3 +401,7 @@ This folder contains the source code for a personal learning Jekyll blog operate
 - **Google Translate 쿠키(googtrans) 방식으로 전환** (`assets/js/custom.js`): 기존의 `.goog-te-combo` 요소 폴링 방식이 오프스크린 DOM 접근 문제로 번역이 적용되지 않던 버그를 해결하기 위해, `googtrans=/ko/{lang}` 쿠키를 설정하고 페이지를 리로드하는 방식으로 전면 전환. `setGoogTransCookie()` / `clearGoogTransCookie()` 헬퍼 함수 구현, 한국어 복원 시 쿠키 삭제 후 리로드 적용. 이 방식은 Google Translate가 페이지 로드 시 쿠키를 자동 인식해 번역을 적용하므로 DOM 접근 없이 안정적으로 동작함.
 - **Fixed Navbar Overlap Fix — 근본 원인 규명 및 최종 해결** (`assets/css/custom.css`, `assets/js/custom.js`): 고정 네비게이션 바가 앵커 링크 목표(TOC 클릭 등)를 가리는 문제의 근본 원인은 `beautifuljekyll.js`의 스크롤 핸들러가 스크롤 시 navbar에 `top-nav-short` 클래스를 동적으로 추가/제거하여 navbar 높이가 실시간으로 변하기 때문임을 규명. CSS `scroll-padding-top` 및 `scroll-margin-top` 방식은 정적 값이므로 동적 높이 변화에 대응 불가. 최종 해결책: capture phase 앵커 클릭 인터셉터(`document.addEventListener('click', ..., true)`)를 구현하여 브라우저 기본 앵커 점프를 차단하고, `getLiveNavOffset()`으로 클릭 시점의 실제 navbar 높이를 측정, `window.scrollTo()`로 정확한 위치에 부드럽게 스크롤. beautifuljekyll.js의 `init()` 완료 후 실행되도록 600ms 지연, Bootstrap dropdown/tab 예외 처리, `e.stopPropagation()`으로 다른 핸들러와의 충돌 완전 차단. CSS에는 fallback용 `scroll-padding-top` 유지 및 beautifuljekyll `:target:before` pseudo-element를 `content: none !important; display: none !important`로 완전 무력화.
 - **Google Translate Toolbar & Layout Shift Defeat** (`assets/css/custom.css`, `assets/js/custom.js`): Fixed the issue where Google Translate injected its default top-bar frame (`.skiptranslate` iframe) and shifted the entire webpage layout by adding a `top: 40px` style dynamically on the `html` and `body` elements. Implemented high-priority CSS `!important` overrides to hide the iframe container, combined with a JavaScript `MutationObserver` and a fallback 100ms polling loop that dynamically resets the body/html `top` offsets to `0px` and forces the hidden state on any translation toolbar wrapper components instantly.
+
+**2026-09-03 Update (Machine Learning Lessons 13 & 14)**:
+- **Added Machine Learning Lesson 13** (`2026-07-01-machine-learning-13-secom-eda.md`): Semiconductor SECOM dataset EDA & statistical signal selection tutorial based on 1st week materials in `C:\Users\user\Desktop\반도체장비데이터분석`. Covers 1,567 wafer samples, 590 sensors, filtering 28 high-missing (>50%) and 116 constant sensors (446 kept), median imputation, Cohen's d effect size top 10 signal extraction (SIG_060 d=0.6265), and monthly failure rate trends.
+- **Added Machine Learning Lesson 14** (`2026-07-08-machine-learning-14-secom-ml-imbalance.md`): Semiconductor SECOM dataset ML classification & class imbalance handling based on 2nd week materials. Covers `preprocess()` pipeline automation, StandardScaler, baseline accuracy illusion (93.42% accuracy vs 0% recall), confusion matrix & asymmetric loss analysis, `class_weight='balanced'` handling (DecisionTree-balanced Recall 48.39%), Random Forest Feature Importance vs Cohen's d comparison, and field deployment limitations discussion.
