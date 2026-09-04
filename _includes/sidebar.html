@@ -41,24 +41,37 @@
 
 <style>
 .sidebar-wrapper {
-  background: #f8f9fa;
+  background: #ffffff;
   padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid #e9ecef;
+  border-radius: 18px;
+  border: 1px solid #EFE6D8;
   margin-bottom: 2rem;
   position: sticky;
   top: 100px;
+  box-shadow: 0 4px 15px rgba(82, 59, 44, 0.04);
+  transition: all 0.3s ease;
 }
+[data-theme="dark"] .sidebar-wrapper {
+  background: #26201C;
+  border-color: #3D322B;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
 .sidebar-heading {
   font-size: 0.9rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: #495057;
+  color: #3D2E24;
   margin-bottom: 1rem;
-  border-bottom: 2px solid #0085A1;
+  border-bottom: 2px solid #C27D53;
   padding-bottom: 0.5rem;
   letter-spacing: 0.5px;
 }
+[data-theme="dark"] .sidebar-heading {
+  color: #ECE2D0;
+  border-bottom-color: #E5A974;
+}
+
 .sidebar-list {
   list-style: none;
   padding: 0;
@@ -68,7 +81,7 @@
   margin-bottom: 0.6rem;
 }
 .sidebar-link {
-  color: #495057;
+  color: #5C483A;
   text-decoration: none;
   font-size: 0.95rem;
   display: flex;
@@ -76,10 +89,17 @@
   align-items: center;
   transition: all 0.2s;
 }
+[data-theme="dark"] .sidebar-link {
+  color: #D6C4B4;
+}
 .sidebar-link:hover {
-  color: #0085A1;
+  color: #C27D53;
   padding-left: 4px;
 }
+[data-theme="dark"] .sidebar-link:hover {
+  color: #E5A974;
+}
+
 .post-title-link {
   font-weight: 500;
   display: block;
@@ -93,16 +113,29 @@
   gap: 0.4rem;
 }
 .tag-item {
-  background: #e9ecef;
-  color: #495057;
-  padding: 0.2rem 0.6rem;
+  background: #F4EFE6;
+  color: #6E4A32;
+  padding: 0.25rem 0.7rem;
   border-radius: 20px;
   font-size: 0.8rem;
+  font-weight: 600;
   text-decoration: none;
+  border: 1px solid #E6D9C5;
   transition: all 0.2s;
 }
+[data-theme="dark"] .tag-item {
+  background: #332B25;
+  color: #D6C4B4;
+  border-color: #4A3E35;
+}
 .tag-item:hover {
-  background: #0085A1;
+  background: #C27D53;
   color: white;
+  border-color: #C27D53;
+}
+[data-theme="dark"] .tag-item:hover {
+  background: #E5A974;
+  color: #1A1614;
+  border-color: #E5A974;
 }
 </style>
