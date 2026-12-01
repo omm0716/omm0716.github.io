@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > ## 🤖 에이전트 필수 행동 규칙
 >
-> **모든 작업이 끝난 후 반드시 이 파일(`AGENTS.md`)을 업데이트해야 합니다.**
+> **모든 작업이 끝난 후 반드시 이 파일(`AGENTS.md`)을 업데이트하고, 변경 사항을 `git commit` 및 `git push`해야 합니다.**
 >
 > 업데이트 항목:
 > - 새로 추가된 파일 (포스트, 카테고리 페이지, 게임 등)
@@ -11,6 +11,9 @@
 > - 네비게이션 메뉴 변경 사항 (`_config.yml`)
 > - 업데이트 이력 테이블에 날짜와 내용 추가
 > - 영문 요약(Summary) 섹션도 동일하게 반영
+>
+> Git 반영 규칙:
+> - 모든 작업(파일 생성/수정 및 `AGENTS.md` 업데이트) 완료 후 `git add`, `git commit`, `git push origin main`까지 자동으로 수행합니다. (단, 사용자가 커밋·푸시를 생략하라고 명시한 경우 제외)
 >
 > **이 규칙은 예외 없이 모든 작업에 적용됩니다.**
 
@@ -239,6 +242,7 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 | 2026-09-03 | **Machine Learning [13강, 14강] 신규 추가** (`2026-07-01-machine-learning-13-secom-eda.md`, `2026-07-08-machine-learning-14-secom-ml-imbalance.md`): `C:\Users\user\Desktop\반도체장비데이터분석` 폴더의 1주차(W01) 및 2주차(W02) 실습 자료(SECOM 데이터셋) 분석 정리. 13강: 1,567개 샘플, 590개 센서 정제, 결측 50% 초과 28개 & 상수 116개 제거(446개 유지), Cohen's d 효과크기 1위 SIG_060(0.6265) 선별, 월별 불량률 추이. 14강: 전처리 파이프라인 자동화, 정확도의 착시(93.42%), Confusion Matrix & Recall 강조, `class_weight='balanced'` 적용 DecisionTree-balanced 재현율 48.39% 달성, Feature Importance vs 통계 Top 10 비교 및 실무 토의. |
 | 2026-09-04 | **☕ 따뜻한 "코지 카페(Cozy Cafe)" 감성 블로그 UI 대규모 개편** (`assets/css/custom.css`, `_includes/sidebar.html`): 블로그 아바타/로고(`logo.png`)의 컵 캐릭터 감성에 맞춰 밋밋하고 여백이 과도했던 차가운 순백색(`#ffffff`) 배경을 포근한 라떼 크림 톤(`#FAF7F2`)과 다크모드 나이트 에스프레소(#1A1614)로 완전 전환. 글 목록 카드化(`.posts-list .post-preview`에 둥근 모서리 `20px`, 소프트 패딩, 호버 시 카라멜/핑크 액센트 라인 및 translateY 부유 효과 적용), 사이드바 "카페 메뉴판" 카드화 및 카라멜 태그 버블, 퀴즈 위젯의 "카페 출석 쿠폰" 스탬프 카드 및 추천 위젯/Floating TOC의 감성적 카라멜 & 앰버 컬러 톤 픽셀 디테일링 완료. |
 | 2026-12-01 | **LLM & AI Engineering 카테고리 정리 및 페이지 신규 추가** (`llm-ai-engineering.md`, `assets/js/custom.js`): 새로 추가된 LLM 시리즈 3편(`2026-12-01-llm-01~03`)을 위한 전용 카테고리 페이지(`permalink: /llm-ai-engineering/`, 날짜 오름차순 정렬)를 생성해 사이드바 404 링크를 방지하고, `UI_TRANSLATIONS`에 4개국어(KO/EN/JA/ZH-CN) 카테고리명 및 페이지 제목/부제목 번역 사전 항목을 추가함. |
+| 2026-12-01 | **AGENTS.md 자동 커밋·푸시 필수 규칙 추가** (`AGENTS.md`): 모든 작업 완료 후 `AGENTS.md` 업데이트와 함께 `git add`, `git commit`, `git push origin main`까지 자동 수행하도록 에이전트 필수 행동 규칙을 갱신함. |
 
 ## 요약
 
