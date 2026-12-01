@@ -352,6 +352,18 @@ document.addEventListener("DOMContentLoaded", function() {
       "ja": "C#に関連하는 모든 投稿의 컬렉션입니다.",
       "zh-CN": "这里收集了所有与 C# 相关的文章。"
     },
+    "title_LLM & AI Engineering": {
+      "ko": "LLM & AI Engineering",
+      "en": "LLM & AI Engineering",
+      "ja": "LLM & AI エンジニアリング",
+      "zh-CN": "LLM 与 AI 工程"
+    },
+    "subtitle_온디바이스 LLM, RAG 아키텍처, LangGraph 및 멀티모달 AI 엔지니어링 관련 포스트를 모아둔 곳입니다. (A collection of posts on On-Device LLM, RAG, LangGraph, and Multimodal AI Engineering.)": {
+      "ko": "온디바이스 LLM, RAG 아키텍처, LangGraph 및 멀티모달 AI 엔지니어링 관련 포스트를 모아둔 곳입니다.",
+      "en": "A collection of posts on On-Device LLM, RAG, LangGraph, and Multimodal AI Engineering.",
+      "ja": "オンデバイスLLM、RAGアーキテクチャ、LangGraph、マルチモーダルAIエンジニアリングに関する投稿のコレクションです。",
+      "zh-CN": "这里收集了关于本地大模型（On-Device LLM）、RAG 架构、LangGraph 与多模态 AI 工程的文章。"
+    },
 
     // Navbar items
     "nav_About Me": {
@@ -445,6 +457,12 @@ document.addEventListener("DOMContentLoaded", function() {
       "en": "C#",
       "ja": "C#",
       "zh-CN": "C#"
+    },
+    "category_LLM & AI Engineering": {
+      "ko": "LLM & AI Engineering (LLM·AI)",
+      "en": "LLM & AI Engineering",
+      "ja": "LLM & AI エンジニアリング",
+      "zh-CN": "LLM 与 AI 工程"
     },
 
     // General templates

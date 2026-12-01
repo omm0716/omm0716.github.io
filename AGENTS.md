@@ -37,6 +37,7 @@
   - `tools.md`: Tools 카테고리 페이지 (날짜 오름차순 정렬 적용) — 2026-06-05 신규 추가
   - `c-language.md`: C Language 카테고리 페이지 (날짜 오름차순 정렬 적용) — 2026-06-09 신규 추가
   - `csharp.md`: C# 카테고리 페이지 (날짜 오름차순 정렬 적용) — 2026-06-10 신규 추가
+  - `llm-ai-engineering.md`: LLM & AI Engineering 카테고리 페이지 (날짜 오름차순 정렬 적용) — 2026-12-01 신규 추가
   - `watermelon-game.md`: 🍉 사과 합치기 게임 페이지 (Canvas 기반, 수박게임 스타일) — 2026-06-05 신규 추가
   - `fruit-box-game.md`: 🍎 사과 게임 페이지 (Canvas 기반, フルーツボックス 원작 스타일) — 2026-06-05 신규 추가
 
@@ -63,7 +64,7 @@ round-avatar: true
 
 ## 포스트 정렬 규칙 (중요!)
 
-카테고리 페이지(`python.md`, `database.md`, `machine-learning.md`, `tools.md`, `c-language.md`, `csharp.md`)는 모두 `sort: 'date'`를 사용하여 **날짜 오름차순(강좌 순서대로)** 표시합니다.
+카테고리 페이지(`python.md`, `database.md`, `machine-learning.md`, `tools.md`, `c-language.md`, `csharp.md`, `llm-ai-engineering.md`)는 모두 `sort: 'date'`를 사용하여 **날짜 오름차순(강좌 순서대로)** 표시합니다.
 
 **같은 날짜의 포스트는 반드시 YAML front matter에 `date: YYYY-MM-DD HH:MM:SS +0900` 형태로 시간을 명시**해야 올바른 순서가 보장됩니다.
 
@@ -83,7 +84,7 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 
 ## 블로그 포스트 내용 분석 (`_posts` 폴더)
 
-현재 작성된 포스트들은 크게 **Python**, **Database(SQL)**, **Machine Learning**, **Tools**, **C언어**, **C#** 여섯 가지 주제로 나뉘어 체계적으로 작성되어 있습니다.
+현재 작성된 포스트들은 크게 **Python**, **Database(SQL)**, **Machine Learning**, **Tools**, **C언어**, **C#**, **LLM & AI Engineering** 일곱 가지 주제로 나뉘어 체계적으로 작성되어 있습니다.
 
 ### 1. Python 학습 (총 7건) — 2026-06-04 대규모 리뉴얼
 
@@ -186,7 +187,16 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 **같은 날짜(2026-06-10) 포스트 시간 배분:**
 - 1강: `09:00:00`, 2강: `10:00:00`, 3강: `11:00:00`, 4강: `12:00:00`, 5강: `13:00:00`, 6강: `14:00:00`, 7강: `15:00:00`
 
-### 7. 기타 (1건)
+### 7. LLM & AI Engineering 학습 (총 3건) — 2026-12-01 신규 추가
+
+- `2026-12-01-llm-01-inference-and-quantization-kld.md`: [LLM 1편] 온디바이스 LLM 추론 엔진 비교(vLLM vs llama.cpp)와 GGUF 양자화 — Perplexity 대신 KL Divergence를 재야 하는 이유 (`10:00:00`)
+- `2026-12-01-llm-02-rag-architecture-and-debugging.md`: [LLM 2편] 모델보다 검색 품질이 절반이다 — RAG 6가지 실패 원인과 Hybrid Search·Rerank 디버깅 전략 (`11:00:00`)
+- `2026-12-01-llm-03-structured-output-langgraph-siglip2.md`: [LLM 3편] 설비 제어와 현장 적용을 위한 LLM 아키텍처 — Structured Output, LangGraph 라우터, SigLIP 2 멀티모달 검색 (`12:00:00`)
+
+**같은 날짜(2026-12-01) 포스트 시간 배분:**
+- 1편: `10:00:00`, 2편: `11:00:00`, 3편: `12:00:00`
+
+### 8. 기타 (1건)
 
 - `2026-03-01-sample-markdown.md`: 마크다운 샘플 문서 (Beautiful Jekyll 튜토리얼용)
 
@@ -228,6 +238,7 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 | 2026-06-24 | **Machine Learning [12강] 신규 추가** (`2026-06-24-machine-learning-12-ensemble-optimization.md`): `C:\Users\omm15\Desktop\Test` 폴더의 실제 프로젝트 파일(상관계수.ipynb, Train.ipynb, Test.ipynb, Final.ipynb)을 완전 분석하여 최적 앙상블 모델 구축 전 과정 정리. 상관계수+Feature Importance 기반 핵심 5피처 선별(feat_8 압도적 1위, feat_4의 비선형 특성 발견), 파생 피처 5개 생성(곱·나눗셈·차이 조합), RandomForest GridSearchCV(best: criterion=entropy, max_depth=10), Soft Voting 앙상블(LR+DT+RF) GridSearchCV, Stratified Split, fit_transform vs transform 주의사항, joblib 저장/로드, f1_macro 채택 근거 등 세세하게 정리. 최종 Accuracy 98~99% 달성. |
 | 2026-09-03 | **Machine Learning [13강, 14강] 신규 추가** (`2026-07-01-machine-learning-13-secom-eda.md`, `2026-07-08-machine-learning-14-secom-ml-imbalance.md`): `C:\Users\user\Desktop\반도체장비데이터분석` 폴더의 1주차(W01) 및 2주차(W02) 실습 자료(SECOM 데이터셋) 분석 정리. 13강: 1,567개 샘플, 590개 센서 정제, 결측 50% 초과 28개 & 상수 116개 제거(446개 유지), Cohen's d 효과크기 1위 SIG_060(0.6265) 선별, 월별 불량률 추이. 14강: 전처리 파이프라인 자동화, 정확도의 착시(93.42%), Confusion Matrix & Recall 강조, `class_weight='balanced'` 적용 DecisionTree-balanced 재현율 48.39% 달성, Feature Importance vs 통계 Top 10 비교 및 실무 토의. |
 | 2026-09-04 | **☕ 따뜻한 "코지 카페(Cozy Cafe)" 감성 블로그 UI 대규모 개편** (`assets/css/custom.css`, `_includes/sidebar.html`): 블로그 아바타/로고(`logo.png`)의 컵 캐릭터 감성에 맞춰 밋밋하고 여백이 과도했던 차가운 순백색(`#ffffff`) 배경을 포근한 라떼 크림 톤(`#FAF7F2`)과 다크모드 나이트 에스프레소(#1A1614)로 완전 전환. 글 목록 카드化(`.posts-list .post-preview`에 둥근 모서리 `20px`, 소프트 패딩, 호버 시 카라멜/핑크 액센트 라인 및 translateY 부유 효과 적용), 사이드바 "카페 메뉴판" 카드화 및 카라멜 태그 버블, 퀴즈 위젯의 "카페 출석 쿠폰" 스탬프 카드 및 추천 위젯/Floating TOC의 감성적 카라멜 & 앰버 컬러 톤 픽셀 디테일링 완료. |
+| 2026-12-01 | **LLM & AI Engineering 카테고리 정리 및 페이지 신규 추가** (`llm-ai-engineering.md`, `assets/js/custom.js`): 새로 추가된 LLM 시리즈 3편(`2026-12-01-llm-01~03`)을 위한 전용 카테고리 페이지(`permalink: /llm-ai-engineering/`, 날짜 오름차순 정렬)를 생성해 사이드바 404 링크를 방지하고, `UI_TRANSLATIONS`에 4개국어(KO/EN/JA/ZH-CN) 카테고리명 및 페이지 제목/부제목 번역 사전 항목을 추가함. |
 
 ## 요약
 
@@ -245,6 +256,8 @@ date: 2026-06-04 09:00:00 +0900  # 시간으로 순서 구분
 
 **2026-09-03 업데이트**: **Machine Learning [13강, 14강] 신규 추가** (`C:\Users\user\Desktop\반도체장비데이터분석` 데이터 기반). 13강: SECOM 데이터셋 EDA, 결측 50% 초과 28개 & 상수 116개 정제, Median Imputation, Cohen's d 효과크기 기반 핵심 센서(1위 SIG_060 0.6265) 추출, 월별 불량률 추이 분석. 14강: `preprocess()` 전처리 파이프라인 자동화, 베이스라인 무조건 양품 예측 정확도 착시(93.42%), Confusion Matrix & Recall 중심 평가 필요성, `class_weight='balanced'` 적용 6개 분류 모델 비교(DecisionTree-balanced 재현율 48.39% 달성), Feature Importance vs Cohen's d 비교 및 현장 실무 도입 한계점 토의.
 
+**2026-12-01 업데이트**: **LLM & AI Engineering 카테고리 페이지 및 다국어 사전 정리** (`llm-ai-engineering.md`, `assets/js/custom.js`). 새로 추가된 LLM 1~3편(`2026-12-01-llm-01~03`)의 카테고리(`LLM & AI Engineering`)에 대응하는 `llm-ai-engineering.md`(`permalink: /llm-ai-engineering/`, `sort: 'date'`)를 추가하고, 4개국어 UI 번역 사전에 카테고리 및 페이지 타이틀/부제목을 등록함.
+
 ---
 # Project Overview: omm0716.github.io
 This project is a **Jekyll static blog** hosted on GitHub Pages. It is built using the 'Beautiful Jekyll' theme and is primarily used to document learning contents for programming (Python), database (SQL), and Machine Learning.
@@ -260,7 +273,7 @@ This project is a **Jekyll static blog** hosted on GitHub Pages. It is built usi
   - `_layouts/post.html`: Post layout with same-category prev/next navigation (added 2026-06-05)
   - `assets/img/logo.png`: Current navbar avatar image (changed to logo.png 2026-06-18)
   - `assets/css/custom.css`: Custom styles (dark mode, code highlighting, TOC, post navigation)
-  - `python.md`, `database.md`, `machine-learning.md`, `tools.md`, `c-language.md`, `csharp.md`: Category pages with ascending `sort: 'date'`
+  - `python.md`, `database.md`, `machine-learning.md`, `tools.md`, `c-language.md`, `csharp.md`, `llm-ai-engineering.md`: Category pages with ascending `sort: 'date'`
 
 ## Navbar Links (`_config.yml`)
 ```yaml
@@ -352,7 +365,12 @@ Implemented in `_layouts/post.html` (2026-06-05). Navigates within the **same ca
 - `2026-06-10-csharp-class-method.md`: [Lesson 6] Classes & Methods: Instance, Access Modifiers, static, Overloading (`14:00`)
 - `2026-06-10-csharp-class-design-winforms.md`: [Lesson 7] Class Design: LM Stock Management System (Customer/Employee/Goods/Partnercompany) + Windows Forms Intro (`15:00`)
 
-### 7. Others (1 post)
+### 7. LLM & AI Engineering (3 posts total) — Added 2026-12-01
+- `2026-12-01-llm-01-inference-and-quantization-kld.md`: [LLM 1] On-Device LLM Inference Engines (vLLM vs llama.cpp), GGUF Quantization & KL Divergence (`10:00`)
+- `2026-12-01-llm-02-rag-architecture-and-debugging.md`: [LLM 2] RAG Architecture, 6 Common Failure Modes & Hybrid Search / Rerank Debugging (`11:00`)
+- `2026-12-01-llm-03-structured-output-langgraph-siglip2.md`: [LLM 3] Industrial LLM Architecture: Structured Output, LangGraph Router & SigLIP 2 Multimodal Search (`12:00`)
+
+### 8. Others (1 post)
 - `2026-03-01-sample-markdown.md`: Sample Markdown Document (for Beautiful Jekyll tutorial)
 
 ## Summary
@@ -409,3 +427,7 @@ This folder contains the source code for a personal learning Jekyll blog operate
 
 **2026-09-04 Update (Cozy Cafe UI Overhaul)**:
 - **Major Blog UI Theme Redesign (`assets/css/custom.css`, `_includes/sidebar.html`)**: Transformed the plain and overly stark white interface into a warm, cozy cafe-themed aesthetic matching the doodle coffee cup logo (`logo.png`). Replaced cold `#ffffff` background with warm ivory latte cream (`#FAF7F2`) for light mode and deep night espresso roast (`#1A1614` / `#26201C`) for dark mode. Styled post lists into rounded cards (`.posts-list .post-preview`) with soft shadows, caramel hover borders, and gradient accent lines. Styled sidebar as a cafe menu board with caramel tag chips. Redesigned daily quiz attendance stamps into coffee coupon loyalty stamps and updated all interactive widgets, progress bars, TOC, and buttons with harmonious warm caramel (`#C27D53`) and mocha amber (`#E5A974`) accents.
+
+**2026-12-01 Update (LLM & AI Engineering Category Setup)**:
+- **Added LLM & AI Engineering Category Page (`llm-ai-engineering.md`)**: Created the dedicated category listing page (`permalink: /llm-ai-engineering/`, ascending `sort: 'date'`) for the 3 newly added LLM posts (`2026-12-01-llm-01~03`) so sidebar category links resolve cleanly without 404 errors.
+- **Updated Multi-Language UI Dictionary (`assets/js/custom.js`)**: Added `category_LLM & AI Engineering`, `title_LLM & AI Engineering`, and corresponding `subtitle_...` entries across KO, EN, JA, and ZH-CN.
